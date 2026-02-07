@@ -1,0 +1,391 @@
+/* style.css - Merged & Stabilized Version (no breakage, enhanced visuals) */
+
+:root {
+    --primary-red: #d0021b;
+    --dark-blue: #001f3f;
+    --medium-blue: #0056b3;
+    --light-gray: #f8f9fa;
+    --gray-bg: #e9ecef;
+    --white: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+    --transition-time: 0.4s;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-gray);
+    color: #333;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* Hero Header - Stable & matches profile look */
+.hero-header {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+    background: linear-gradient(to bottom, var(--dark-blue) 0%, var(--medium-blue) 100%);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: brightness(65%) contrast(110%);
+    transition: transform 8s ease;
+}
+
+.hero-header:hover .hero-image {
+    transform: scale(1.08);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    background: rgba(0, 31, 63, 0.45); /* Subtle overlay */
+}
+
+.hero-overlay h1 {
+    font-size: 4.5rem;
+    color: var(--primary-red);
+    margin: 0 0 20px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.contact-overlay {
+    background: rgba(0, 31, 63, 0.92);
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 380px;
+    margin: 20px auto 0;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    border-left: 5px solid var(--primary-red);
+    transition: transform var(--transition-time) ease;
+}
+
+.contact-overlay:hover {
+    transform: translateY(-8px);
+}
+
+.contact-overlay h2 {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary-red);
+    padding-bottom: 8px;
+}
+
+.contact-overlay p {
+    margin: 8px 0;
+    font-size: 1.05rem;
+}
+
+/* Navigation */
+nav {
+    background: linear-gradient(90deg, var(--medium-blue), var(--dark-blue));
+    padding: 18px 0;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+nav .container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--white);
+    margin: 0 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    position: relative;
+    transition: all var(--transition-time) ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -8px;
+    left: 50%;
+    background: var(--primary-red);
+    transition: all var(--transition-time) ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover {
+    color: var(--primary-red);
+}
+
+nav a:hover::after {
+    width: 80%;
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+    background: var(--white);
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+h2 {
+    font-size: 2.8rem;
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: var(--primary-red);
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Images & Grids */
+.section-image, .side-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: transform var(--transition-time) ease, box-shadow var(--transition-time) ease;
+    margin: 30px 0;
+}
+
+.section-image:hover, .side-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px var(--shadow-color);
+}
+
+.services-images-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.services-images-container img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.services-images-container img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Cards & Portfolio */
+.approach-methods-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+    color: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    transition: all var(--transition-time) ease;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px var(--shadow-color);
+}
+
+.card h4 {
+    color: var(--primary-red);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.portfolio-item {
+    background: var(--gray-bg);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    transition: all var(--transition-time) ease;
+}
+
+.portfolio-item:hover {
+    background: #dee2e6;
+    transform: translateY(-5px);
+}
+
+.logo {
+    width: 180px;
+    height: auto;
+    margin-right: 30px;
+    border-radius: 10px;
+}
+
+/* Blockquote */
+blockquote {
+    background: linear-gradient(90deg, var(--dark-blue), var(--medium-blue));
+    color: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    font-style: italic;
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 50px 0;
+    position: relative;
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+blockquote::before {
+    content: '“';
+    font-size: 6rem;
+    position: absolute;
+    top: -30px;
+    left: 30px;
+    color: var(--primary-red);
+    opacity: 0.4;
+}
+
+/* Form */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #ced4da;
+    border-radius: 8px;
+    transition: border var(--transition-time) ease;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--medium-blue);
+    outline: none;
+}
+
+button {
+    background: linear-gradient(90deg, var(--medium-blue), var(--dark-blue));
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transition-time) ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, var(--dark-blue), var(--medium-blue));
+    transform: translateY(-4px);
+}
+
+/* Footer */
+footer {
+    background: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+/* Services safety */
+section#services {
+    margin-bottom: 60px;
+    overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-header { height: 60vh; }
+    .hero-overlay h1 { font-size: 3.5rem; }
+    .contact-overlay { max-width: 90%; padding: 20px; }
+}
+
+@media (max-width: 768px) {
+    nav a { margin: 10px 15px; font-size: 1rem; }
+    section { padding: 50px 0; }
+    .portfolio-item { flex-direction: column; text-align: center; }
+    .logo { margin: 0 0 20px; width: 140px; }
+    .services-images-container { grid-template-columns: 1fr; }
+}
+/* Custom icon images replacing Font Awesome */
+.icon-image {
+    width: 48px;               /* matches typical icon size; adjust if needed */
+    height: 48px;
+    margin-right: 12px;
+    vertical-align: middle;
+    object-fit: contain;       /* keeps proportions */
+    transition: transform 0.3s ease;
+}
+
+.icon-image:hover {
+    transform: scale(1.15);    /* subtle hover zoom for interactivity */
+}
+
+.icon-large-image {
+    width: 80px;               /* larger for cards */
+    height: 80px;
+    margin-bottom: 15px;
+    object-fit: contain;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Optional: make cards even nicer */
+.card {
+    text-align: center;
+    padding: 30px 20px;
+}
